@@ -1,0 +1,53 @@
+name: Agent task
+description: Plan one reviewable learning outcome and separate learner work from AI assistance.
+title: "[Task] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Omit private records, personal notes, tokens and machine details.
+        Use at most one status label. Move from `agent:ready` to `agent:working`, then `agent:verify` and `agent:human`.
+        Use `agent:blocked` for a blocker and record the condition for resuming. Close after acceptance or explicit cancellation.
+        Creating an issue or applying a label never starts a job or grants permissions.
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Outcome and decision
+      description: Identify the module, learning question and one decision. Include the prediction before any exercise.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance and independent verification
+      description: Specify an observable result, an independent check and at least one claim audit. State the limits of a toy result.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Smallest complete loop
+      description: Name one owner and a revision. Identify the learner-written part, permitted AI scaffolding, assertions and plots.
+    validations:
+      required: true
+  - type: textarea
+    id: authority
+    attributes:
+      label: Authority and binding limits
+      description: Describe the approved actions, resources and deadline. Leave unapproved work in planning. This form cannot authorize training.
+    validations:
+      required: true
+  - type: textarea
+    id: stop
+    attributes:
+      label: Stop and recovery
+      description: When should the assistant stop for the learner? Record the blocker and what permits the next step.
+    validations:
+      required: true
+  - type: textarea
+    id: delivery
+    attributes:
+      label: Delivery and next checkpoint
+      description: Link the proposed exercise or draft PR. Record the next decision. Each learner maintains their own progress file.
+    validations:
+      required: true
